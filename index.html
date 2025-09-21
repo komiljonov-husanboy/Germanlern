@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Pro B1/B2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .book-page {
+            display: none;
+        }
+        .book-page.active {
+            display: block;
+        }
+        .prose {
+            max-width: 100%;
+        }
+        .prose h1 {
+            font-size: 2rem; font-weight: 700; margin-bottom: 1rem;
+        }
+        .prose h2 {
+            font-size: 1.5rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #1e3a8a;
+        }
+        .prose h3 {
+            font-size: 1.25rem; font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem;
+        }
+        .prose p, .prose li {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .prose blockquote {
+            border-left: 4px solid #dbeafe;
+            padding-left: 1rem;
+            margin-left: 0;
+            font-style: italic;
+            color: #4b5563;
+        }
+        .prose table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1em;
+            margin-bottom: 1em;
+        }
+        .prose th, .prose td {
+            border: 1px solid #d1d5db;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .prose th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+        .correct-answer {
+            color: #16a34a;
+            font-weight: bold;
+        }
+        .incorrect-answer {
+            color: #dc2626;
+            text-decoration: line-through;
+        }
+        .exercise-container {
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            background-color: #f9fafb;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            border: 1px solid #d1d5db;
+            transition: border-color 0.2s;
+        }
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+         .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 0.375rem;
+            background-color: #e5e7eb;
+            color: #374151;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-action:hover {
+            background-color: #d1d5db;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section" class="w-full max-w-sm mx-auto bg-white p-8 rounded-xl shadow-lg">
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Deutsch Pro</h1>
+            <p class="text-gray-500">B1/B2 Qo'llanmasiga kirish</p>
+        </div>
+        <form id="login-form">
+            <div class="mb-4">
+                <label for="username" class="block text-sm font-medium text-gray-700">Login</label>
+                <input type="text" id="username" name="username" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-700">Parol</label>
+                <input type="password" id="password" name="password" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+            <p id="error-message" class="text-red-500 text-sm mb-4 hidden">Login yoki parol noto'g'ri!</p>
+            <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Kirish
+            </button>
+        </form>
+    </div>
+
+    <!-- BOOK SECTION -->
+    <div id="book-section" class="hidden w-full max-w-4xl mx-auto my-8">
+        <div class="bg-white p-8 sm:p-12 rounded-xl shadow-2xl">
+            <!-- Book Content Goes Here -->
+            <div id="book-content" class="prose">
+                
+                <!-- BET 1: MUQOVA -->
+                <div class="book-page active text-center">
+                    <h1 style="font-size: 48px; font-weight: bold; color: #1f2937;">Deutsch Pro</h1>
+                    <p style="font-size: 24px; color: #4b5563;">B1/B2</p>
+                    <div class="my-8">
+                        <img src="https://placehold.co/600x300/3b82f6/ffffff?text=Willkommen!" alt="Germaniya manzarasi" class="mx-auto rounded-lg shadow-md">
+                    </div>
+                    <p style="font-size: 20px;" class="text-gray-700">Zamonaviy Nemis Tili Qo'llanmasi</p>
+                    <p class="text-gray-600"><em>Murakkab grammatika, so'z boyligi va amaliy ko'nikmalar</em></p>
+                </div>
+
+                <!-- BET 2: KIRISH SO'ZI -->
+                <div class="book-page">
+                    <h2>Salom, bo'lajak PRO!</h2>
+                    <p>Ushbu qo'llanmani qo'lingizga olgan ekansiz, demak siz nemis tilini o'rganishda jiddiy qadam tashlashga tayyorsiz. "Deutsch Pro" shunchaki qoidalar to'plami emas. Bu – sizning B1 darajasidan B2 cho'qqisiga chiqishingizdagi ishonchli hamrohingiz. Biz zerikarli nazariyadan voz kechib, har bir mavzuni hayotiy misollar, qiziqarli mashqlar va zamonaviy yondashuv orqali tushuntirishga harakat qildik.</p>
+                    <h3>Qo'llanmadan qanday samarali foydalanish mumkin?</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Izchillik:</strong> Mavzularni boshidan oxirigacha tartib bilan o'rganing. Har bir bo'lim oldingisiga asoslanadi.</li>
+                        <li><strong>Amaliyot, amaliyot va yana amaliyot:</strong> Har bir nazariy qismdan so'ng berilgan mashqlarni mustaqil bajarishga harakat qiling. O'zingizni sinab ko'rishdan qo'rqmang!</li>
+                        <li><strong>So'zlarni yodlamang, ularni ishlating:</strong> Yangi so'z va iboralarni o'rganganingizda, ular bilan o'zingizning misollaringizni (gaplaringizni) tuzing. Ularni kundalik hayotingiz bilan bog'lang.</li>
+                        <li><strong>Xatolardan o'rganing:</strong> Kitob oxirida berilgan javoblar kaliti – bu shunchaki "shpargalka" emas, balki o'z-o'zini tekshirish va xatolarni tahlil qilish vositasidir.</li>
+                    </ul>
+                    <p class="mt-4">Ushbu sarguzashtga tayyor bo'lsangiz, keyingi sahifaga o'ting va B2 sari ilk qadamni qo'ying!</p>
+                    <p class="font-bold text-right text-blue-700">Viel Erfolg! (Omad!)</p>
+                </div>
+                
+                <!-- BET 3: MUNDARIJA -->
+                <div class="book-page">
+                    <h1>Mundarija (1-qism)</h1>
+                    <h2>Bo'lim 1: Murakkab Grammatika (Grammatik für Profis)</h2>
+                    <ul class="list-none space-y-1">
+                        <li><b>Bet 4-5:</b> Nebensätze (Ergash gaplar): Murakkab bog'lovchilar.</li>
+                        <li><b>Bet 6:</b> Mashq 1: Bog'lovchilarni o'rniga qo'yish.</li>
+                        <li><b>Bet 7-8:</b> Konjunktiv II (Shart-istak mayli): Orzu va maslahatlar.</li>
+                        <li><b>Bet 9:</b> Mashq 2: Vaziyatlarga mos maslahatlar berish.</li>
+                        <li><b>Bet 10:</b> O'yin: "Wenn ich ein Millionär wäre..."</li>
+                        <li><b>Bet 11-12:</b> Passiv (Majhul nisbat): Vorgangspassiv va Zustandspassiv.</li>
+                        <li><b>Bet 13:</b> Mashq 3: Aktiv va Passiv gaplar.</li>
+                        <li><b>Bet 14:</b> Test 1: Birinchi bo'lim yuzasidan aralash test.</li>
+                    </ul>
+                    <h2 class="mt-6">Bo'lim 2: So'z Boyligi va Nutq (Wortschatz & Ausdruck)</h2>
+                    <ul class="list-none space-y-1">
+                        <li><b>Bet 15-16:</b> Mavzu: Raqamli dunyo (Digitale Welt).</li>
+                        <li><b>Bet 17:</b> Mashq 4: Rasmlar yordamida so'z boyligi.</li>
+                        <li><b>Bet 18-19:</b> Mavzu: Ish va kasb (Arbeit und Beruf).</li>
+                        <li><b>Bet 20:</b> Mashq 5: Ish suhbati dialogi.</li>
+                        <li><b>Bet 21:</b> Qiziqarli faktlar: Nemis idiomalar (Redewendungen).</li>
+                        <li><b>Bet 22:</b> Test 2: Ikkinchi bo'lim so'zlari bo'yicha test.</li>
+                    </ul>
+                    <h2 class="mt-6">Bo'lim 3: Amaliy Ko'nikmalar (Praktische Fähigkeiten)</h2>
+                     <ul class="list-none space-y-1">
+                        <li><b>Bet 23-24:</b> Rasmiy xat yozish (Formelle Briefe).</li>
+                        <li><b>Bet 25:</b> Mashq 6: Rasmiy e-mail yozish.</li>
+                        <li><b>Bet 26-27:</b> Fikr bildirish va bahslashish (Meinung äußern & diskutieren).</li>
+                        <li><b>Bet 28:</b> Mashq 7: Munozara uchun dalillar yozish.</li>
+                    </ul>
+                    <h2 class="mt-6">Yakuniy qism</h2>
+                    <ul class="list-none space-y-1">
+                        <li><b>Bet 29:</b> Umumiy Test: Barcha mavzular bo'yicha.</li>
+                        <li><b>Bet 30:</b> Javoblar kaliti va yakuniy hisobot.</li>
+                    </ul>
+                </div>
+                
+                <!-- BET 4: GRAMMATIK - NEBENSÄTZE 1 -->
+                <div class="book-page">
+                    <h2>Bo'lim 1: Murakkab Grammatika (Grammatik für Profis)</h2>
+                    <h3>Mavzu: Nebensätze (Ergash gaplar)</h3>
+                    <p>B1 darajasida siz <strong>dass</strong> (...,ki), <strong>weil</strong> (chunki), <strong>ob</strong> (mi, yo'qmi), <strong>während</strong> (davomida) kabi oddiy ergash gap bog'lovchilarini o'rgandingiz. Keling, ularni takrorlab, yangi va murakkabroq bog'lovchilar bilan tanishamiz.</p>
+                    <blockquote><strong>Eslatma:</strong> Ergash gaplarda o'zgartirilgan fe'l (das konjugierte Verb) har doim gap oxiriga boradi.</blockquote>
+                    <h4>Takrorlash:</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>dass:</strong> <em>Ich weiß, <strong>dass</strong> du morgen nach Berlin <strong>fliegst</strong>.</em> (Men bilamanki, sen ertaga Berlinga uchasan.)</li>
+                        <li><strong>weil:</strong> <em>Er lernt Deutsch, <strong>weil</strong> er in Deutschland studieren <strong>möchte</strong>.</em> (U nemis tilini o'rganmoqda, chunki u Germaniyada o'qimoqchi.)</li>
+                        <li><strong>ob:</strong> <em>Sie fragt, <strong>ob</strong> wir ins Kino gehen <strong>wollen</strong>.</em> (U biz kinoga borishni xohlaymizmi, yo'qmi, deb so'rayapti.)</li>
+                    </ul>
+                </div>
+                
+                <!-- BET 5: GRAMMATIK - NEBENSÄTZE 2 -->
+                <div class="book-page">
+                    <h3>Yangi murakkab bog'lovchilar</h3>
+                    <p>Bu bog'lovchilar ikki mustaqil gapni (Hauptsatz) bir-biriga bog'laydi, lekin ularning gapdagi o'rni va strukturasi farq qiladi.</p>
+                    <h4>1. Sabab-Oqibat bog'lovchilari:</h4>
+                    <p><strong>deshalb / deswegen / daher</strong> (shuning uchun, shu sababli): Bu bog'lovchilar oqibatni bildiradi va o'zidan keyin fe'l kelishini talab qiladi (inversiya).</p>
+                    <ul>
+                        <li><em>Anna ist krank. <strong>Deshalb geht</strong> sie nicht zur Arbeit.</em> (Anna kasal. Shuning uchun u ishga bormayapti.)</li>
+                        <li><em>Das Auto war zu teuer, <strong>deswegen habe</strong> ich es nicht gekauft.</em> (Mashina juda qimmat edi, shu sababli men uni sotib olmadim.)</li>
+                    </ul>
+                    <h4>2. To'siqqa qaramasdan bog'lovchisi:</h4>
+                    <p><strong>trotzdem</strong> (shunga qaramasdan): Bu ham o'zidan keyin fe'l kelishini talab qiladi.</p>
+                    <ul>
+                        <li><em>Es regnet stark. <strong>Trotzdem spielt</strong> er Fußball.</em> (Kuchli yomg'ir yog'yapti. Shunga qaramasdan u futbol o'ynayapti.)</li>
+                    </ul>
+                    <h4>3. Oqibat ergash gap bog'lovchisi:</h4>
+                    <p><strong>sodass</strong> (shu sababli, natijada): Bu bog'lovchi ergash gapni boshlaydi va fe'l gap oxiriga boradi.</p>
+                    <ul>
+                        <li><em>Er hat sehr laut Musik gehört, <strong>sodass</strong> die Nachbarn sich beschwert <strong>haben</strong>.</em> (U musiqani juda baland eshitdiki, natijada qo'shnilar shikoyat qilishdi.)</li>
+                    </ul>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-4 mt-4 rounded-r-lg">
+                        <p class="font-bold">Farqi:</p>
+                        <p><strong>deshalb/trotzdem</strong> + Verb + Subjekt... (Inversiya)</p>
+                        <p><strong>sodass</strong> ..., Subjekt ... Verb. (Ergash gap)</p>
+                    </div>
+                </div>
+
+                <!-- BET 6: MASHQ 1 -->
+                <div class="book-page">
+                    <h3>Mashq 1: Gaplarni to'g'ri bog'lovchi bilan birlashtiring.</h3>
+                    <div id="mashq1" class="exercise-container space-y-4">
+                        <p><em>Namuna: Ich habe den Bus verpasst. Ich kam zu spät. -> Ich habe den Bus verpasst, <strong>deshalb</strong> kam ich zu spät.</em></p>
+                        <div>
+                            <label>1. Ich habe viel gelernt. Ich habe die Prüfung bestanden. (deshalb / trotzdem)</label>
+                            <input type="text" data-answer="deshalb" placeholder="Javobingizni yozing..." class="mt-1">
+                            <span class="feedback text-sm"></span>
+                        </div>
+                         <div>
+                            <label>2. Das Wetter war schlecht. Wir sind spazieren gegangen. (trotzdem / sodass)</label>
+                            <input type="text" data-answer="trotzdem" placeholder="Javobingizni yozing..." class="mt-1">
+                             <span class="feedback text-sm"></span>
+                        </div>
+                        <div>
+                            <label>3. Er hat den Wecker nicht gehört. Er hat verschlafen. (deshalb / trotzdem)</label>
+                            <input type="text" data-answer="deshalb" placeholder="Javobingizni yozing..." class="mt-1">
+                             <span class="feedback text-sm"></span>
+                        </div>
+                        <div>
+                            <label>4. Das Ticket war sehr günstig. Viele Leute haben es gekauft. (sodass / trotzdem)</label>
+                            <input type="text" data-answer="sodass" placeholder="Javobingizni yozing..." class="mt-1">
+                             <span class="feedback text-sm"></span>
+                        </div>
+                        <div>
+                            <label>5. Sie spricht perfekt Deutsch. Sie hat nie in Deutschland gelebt. (trotzdem / deshalb)</label>
+                            <input type="text" data-answer="trotzdem" placeholder="Javobingizni yozing..." class="mt-1">
+                             <span class="feedback text-sm"></span>
+                        </div>
+                        <div>
+                            <label>6. Es war sehr kalt. Wir blieben zu Hause. (sodass / trotzdem)</label>
+                            <input type="text" data-answer="sodass" placeholder="Javobingizni yozing..." class="mt-1">
+                             <span class="feedback text-sm"></span>
+                        </div>
+                        <button class="check-btn bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition" data-exercise-id="mashq1">Tekshirish</button>
+                    </div>
+                </div>
+
+                <!-- BET 7: GRAMMATIK - KONJUNKTIV II 1 -->
+                <div class="book-page">
+                    <h3>Mavzu: Konjunktiv II (Shart-istak mayli)</h3>
+                    <p>Konjunktiv II nemis tilida real bo'lmagan holatlarni ifodalash uchun ishlatiladi. Bular:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Orzu-istaklar (Wünsche):</strong> <em>Ich wäre jetzt gern am Meer.</em> (Hozir dengizda bo'lishni xohlardim.)</li>
+                        <li><strong>Noreal shartlar (Irreale Bedingungen):</strong> <em>Wenn ich Zeit hätte, würde ich dich besuchen.</em> (Agar vaqtim bo'lganida, seni ko'rgani borardim.)</li>
+                        <li><strong>Xushmuomala maslahat yoki iltimos (Höfliche Ratschläge/Bitten):</strong> <em>Könntest du mir bitte helfen?</em> (Iltimos, menga yordam bera olasizmi?)</li>
+                    </ul>
+                    <h4>Yasalishi:</h4>
+                    <p>Konjunktiv II ning ikki xil yasalish usuli bor:</p>
+                    <p><strong>1. würde + Infinitiv:</strong> Eng keng tarqalgan va deyarli barcha fe'llar uchun ishlatilishi mumkin bo'lgan usul.</p>
+                    <p><strong>2. Maxsus shakllar (hätte, wäre, könnte...):</strong> haben, sein va modal fe'llar o'zlarining maxsus Konjunktiv II shakllariga ega.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Infinitiv</th><th>Präteritum</th><th>Konjunktiv II</th><th>O'zbekcha tarjimasi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>sein</td><td>war</td><td><strong>wäre</strong></td><td>... bo'lardim</td></tr>
+                            <tr><td>haben</td><td>hatte</td><td><strong>hätte</strong></td><td>... ega bo'lardim</td></tr>
+                            <tr><td>können</td><td>konnte</td><td><strong>könnte</strong></td><td>... qila olardim</td></tr>
+                            <tr><td>sollen</td><td>sollte</td><td><strong>sollte</strong></td><td>... kerak edi</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BET 8: GRAMMATIK - KONJUNKTIV II 2 -->
+                <div class="book-page">
+                    <h3>Konjunktiv II: Misollar va qo'llanilishi</h3>
+                    <h4>Maslahat berish (Ratschläge geben):</h4>
+                    <p>Maslahat berish uchun ko'pincha "<strong>An deiner Stelle...</strong>" (Sening o'rningda bo'lganimda...) iborasi ishlatiladi.</p>
+                    <ul>
+                        <li><strong>Vaziyat:</strong> <em>Ich bin immer so müde.</em> (Men har doim charchaganman.)</li>
+                        <li><strong>Maslahat:</strong> <em>An deiner Stelle <strong>würde</strong> ich früher schlafen <strong>gehen</strong>.</em> (Sening o'rningda bo'lganimda, men ertaroq uxlashga yotardim.)</li>
+                    </ul>
+                    <h4>Orzu va istaklarni ifodalash (Wünsche äußern):</h4>
+                    <ul>
+                        <li><em>Ich <strong>hätte</strong> gern ein neues Auto.</em> (Yangi mashinam bo'lishini xohlardim.)</li>
+                        <li><em>Wir <strong>wären</strong> jetzt gern in Italien.</em> (Biz hozir Italiyada bo'lishni istardik.)</li>
+                    </ul>
+                    <h4>Noreal shart gaplar (Irreale Bedingungssätze):</h4>
+                    <p>Bunday gaplar ko'pincha <strong>wenn</strong> (agar) bilan boshlanadi.</p>
+                    <ul>
+                        <li><em>Wenn ich reich <strong>wäre</strong>, <strong>würde</strong> ich eine Weltreise <strong>machen</strong>.</em> (Agar boy bo'lganimda, dunyo bo'ylab sayohat qilardim.)</li>
+                    </ul>
+                    <div class="mt-4 p-4 bg-gray-50 rounded-lg text-center">
+                        <img src="https://placehold.co/150x150/a7f3d0/14532d?text=Tr%C3%A4ume" class="mx-auto rounded-full" alt="Orzu qilayotgan odam">
+                        <p class="mt-2 text-gray-600 italic">"Ach, wenn ich doch fliegen könnte!"</p>
+                    </div>
+                </div>
+
+                <!-- BET 9: MASHQ 2 -->
+                <div class="book-page">
+                    <h3>Mashq 2: Vaziyatlarga mos maslahatlar bering.</h3>
+                    <div id="mashq2" class="exercise-container">
+                        <p>Quyidagi vaziyatlar uchun <strong>An deiner Stelle würde ich...</strong> yoki <strong>Du solltest...</strong> iboralarini ishlatib maslahatlar yozing.</p>
+                        <p><em>Namuna: "Ich habe Kopfschmerzen." -> "An deiner Stelle würde ich eine Tablette nehmen."</em></p>
+                        <textarea id="mashq2-textarea" rows="10" class="mt-2" placeholder="1. 'Ich möchte Deutsch lernen, aber ich habe keine Zeit.' -> ...&#10;2. 'Meine Wohnung ist zu klein.' -> ...&#10;..."></textarea>
+                        <div class="action-buttons">
+                            <button class="btn-action copy-btn" data-target="mashq2-textarea">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zM-1 7a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1-1 7z"/></svg>
+                                Nusxalash
+                            </button>
+                            <button class="btn-action download-btn" data-target="mashq2-textarea" data-filename="mashq2_javoblar.txt">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+                                Yuklab olish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BET 10: O'YIN -->
+                <div class="book-page">
+                    <h3>O'yin: "Wenn ich ein Millionär wäre..."</h3>
+                    <div id="oyin" class="exercise-container">
+                        <p>Tasavvur qiling, siz lotereyada bir million yevro yutib oldingiz! Siz bu pul bilan nima qilgan bo'lardingiz? <strong>Konjunktiv II</strong> (würde, hätte, wäre, könnte...) yordamida kamida 5 ta gap tuzing. Ijodiy bo'ling!</p>
+                        <textarea id="oyin-textarea" rows="8" class="mt-2" placeholder="1. Wenn ich ein Millionär wäre, würde ich...&#10;2. ...&#10;..."></textarea>
+                        <div class="action-buttons">
+                            <button class="btn-action copy-btn" data-target="oyin-textarea">Nusxalash</button>
+                            <button class="btn-action download-btn" data-target="oyin-textarea" data-filename="millionaire_game.txt">Yuklab olish</button>
+                        </div>
+                    </div>
+                     <img src="https://placehold.co/400x200/fef08a/854d0e?text=Ein+Sack+voll+Geld" class="mx-auto rounded-lg mt-4" alt="Pul qopi">
+                </div>
+
+                <!-- BET 14: TEST 1 -->
+                <div class="book-page">
+                    <h3>Test 1: Grammatika bo'yicha aralash test</h3>
+                    <div id="test1" class="exercise-container space-y-4">
+                        <p>To'g'ri variantni tanlang (a, b yoki c).</p>
+                        <div data-question="q1">
+                            <p>1. Es war sehr laut, ______ ich nicht schlafen konnte.</p>
+                            <label class="block"><input type="radio" name="q1" value="a"> a) trotzdem</label>
+                            <label class="block"><input type="radio" name="q1" value="b"> b) sodass</label>
+                            <label class="block"><input type="radio" name="q1" value="c"> c) deshalb</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q2">
+                            <p>2. Er ist krank, ______ geht er zur Arbeit.</p>
+                            <label class="block"><input type="radio" name="q2" value="a"> a) trotzdem</label>
+                            <label class="block"><input type="radio" name="q2" value="b"> b) weil</label>
+                            <label class="block"><input type="radio" name="q2" value="c"> c) sodass</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q3">
+                            <p>3. Wenn ich mehr Geld ______, würde ich ein neues Handy kaufen.</p>
+                            <label class="block"><input type="radio" name="q3" value="a"> a) habe</label>
+                            <label class="block"><input type="radio" name="q3" value="b"> b) wäre</label>
+                            <label class="block"><input type="radio" name="q3" value="c"> c) hätte</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q4">
+                            <p>4. An deiner Stelle ______ ich den Chef fragen.</p>
+                            <label class="block"><input type="radio" name="q4" value="a"> a) würde</label>
+                            <label class="block"><input type="radio" name="q4" value="b"> b) wäre</label>
+                            <label class="block"><input type="radio" name="q4" value="c"> c) hätte</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q5">
+                            <p>5. Dieses Haus ______ letztes Jahr gebaut.</p>
+                            <label class="block"><input type="radio" name="q5" value="a"> a) ist</label>
+                            <label class="block"><input type="radio" name="q5" value="b"> b) wird</label>
+                            <label class="block"><input type="radio" name="q5" value="c"> c) wurde</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q6">
+                            <p>6. Die Tür ist abgeschlossen. Bu qaysi Passiv?</p>
+                            <label class="block"><input type="radio" name="q6" value="a"> a) Vorgangspassiv</label>
+                            <label class="block"><input type="radio" name="q6" value="b"> b) Zustandspassiv</label>
+                            <label class="block"><input type="radio" name="q6" value="c"> c) Aktiv</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <button class="check-btn bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition" data-exercise-id="test1">Testni Tekshirish</button>
+                        <div class="score-result mt-2 font-semibold"></div>
+                    </div>
+                </div>
+
+                <!-- BET 22: TEST 2 -->
+                <div class="book-page">
+                     <h3>Test 2: So'z boyligi bo'yicha test</h3>
+                     <div id="test2" class="exercise-container space-y-4">
+                        <p>Nemischa so'zga mos o'zbekcha tarjimani toping.</p>
+                        <div data-question="q1">
+                            <p>1. herunterladen</p>
+                            <label class="block"><input type="radio" name="t2q1" value="a"> a) saytga yuklamoq</label>
+                            <label class="block"><input type="radio" name="t2q1" value="b"> b) o'chirmoq</label>
+                            <label class="block"><input type="radio" name="t2q1" value="c"> c) yuklab olmoq</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q2">
+                            <p>2. der Lebenslauf</p>
+                            <label class="block"><input type="radio" name="t2q2" value="a"> a) Rezyume</label>
+                            <label class="block"><input type="radio" name="t2q2" value="b"> b) Ish e'loni</label>
+                            <label class="block"><input type="radio" name="t2q2" value="c"> c) Motivatsion xat</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q3">
+                            <p>3. sich bewerben um</p>
+                            <label class="block"><input type="radio" name="t2q3" value="a"> a) tajribaga ega bo'lmoq</label>
+                            <label class="block"><input type="radio" name="t2q3" value="b"> b) ariza bermoq</label>
+                            <label class="block"><input type="radio" name="t2q3" value="c"> c) suhbatdan o'tmoq</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q4">
+                            <p>4. die Anforderung</p>
+                            <label class="block"><input type="radio" name="t2q4" value="a"> a) qobiliyat</label>
+                            <label class="block"><input type="radio" name="t2q4" value="b"> b) tajriba</label>
+                            <label class="block"><input type="radio" name="t2q4" value="c"> c) talab</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q5">
+                            <p>5. "Ich verstehe nur Bahnhof" nimani anglatadi?</p>
+                            <label class="block"><input type="radio" name="t2q5" value="a"> a) Men omad tilayman.</label>
+                            <label class="block"><input type="radio" name="t2q5" value="b"> b) Men hech narsani tushunmayapman.</label>
+                            <label class="block"><input type="radio" name="t2q5" value="c"> c) Hammasi joyida.</label>
+                            <span class="feedback text-sm"></span>
+                        </div>
+                        <button class="check-btn bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition" data-exercise-id="test2">Testni Tekshirish</button>
+                        <div class="score-result mt-2 font-semibold"></div>
+                     </div>
+                </div>
+
+                <!-- BET 29: YAKUNIY TEST -->
+                <div class="book-page">
+                    <h3>Umumiy Test: Barcha mavzularni o'z ichiga olgan yakuniy test</h3>
+                    <div id="finalTest" class="exercise-container space-y-4">
+                        <div data-question="q1">
+                            <label>1. Ich habe den Zug verpasst, ______ musste ich ein Taxi nehmen. (deshalb / trotzdem)</label>
+                            <input type="text" data-answer="deshalb" class="mt-1"><span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q2">
+                            <label>2. Wenn ich du ______, würde ich mehr lernen. (wäre / hätte)</label>
+                            <input type="text" data-answer="wäre" class="mt-1"><span class="feedback text-sm"></span>
+                        </div>
+                         <div data-question="q3">
+                            <label>3. Das Auto wird gerade ______. (repariert / repariert worden)</label>
+                            <input type="text" data-answer="repariert" class="mt-1"><span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q4">
+                            <label>4. Smartfondagi ilova nemis tilida nima deyiladi? (die Datei / die App)</label>
+                            <input type="text" data-answer="die App" class="mt-1"><span class="feedback text-sm"></span>
+                        </div>
+                        <div data-question="q5">
+                             <label>5. Ishga ariza berish qanday fe'l bilan ifodalanadi? (sich bewerben / sich vorstellen)</label>
+                             <input type="text" data-answer="sich bewerben" class="mt-1"><span class="feedback text-sm"></span>
+                        </div>
+                        <button class="check-btn bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition" data-exercise-id="finalTest">Yakuniy Testni Tekshirish</button>
+                        <div class="score-result mt-2 font-semibold"></div>
+                    </div>
+                </div>
+
+                <!-- BET 30: JAVOBLAR VA HISOBOT -->
+                <div class="book-page">
+                    <h1>Yakuniy Hisobot va Javoblar</h1>
+                    <div id="final-report" class="text-center p-6 bg-blue-50 rounded-lg border border-blue-200 my-6">
+                        <h2 class="text-2xl font-bold text-blue-800">Umumiy Natijangiz</h2>
+                        <div class="my-4">
+                            <svg class="mx-auto" width="120" height="120" viewBox="0 0 36 36">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e6e6e6" stroke-width="3"/>
+                                <path id="progress-circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#4c51bf" stroke-width="3" stroke-dasharray="0, 100" stroke-linecap="round"/>
+                                <text x="18" y="20.35" class="text-base font-bold" text-anchor="middle" fill="#333" id="progress-text">0%</text>
+                            </svg>
+                        </div>
+                        <p id="report-summary" class="text-lg text-gray-700">Siz kitobdagi barcha test va mashqlarning <span id="report-percentage" class="font-bold">0%</span> qismini to'g'ri bajardingiz.</p>
+                        <p id="report-feedback" class="mt-2 text-gray-600"></p>
+                    </div>
+
+                    <h3>Javoblar kaliti</h3>
+                    <p><strong>Mashq 1:</strong> 1. deshalb, 2. trotzdem, 3. deshalb, 4. sodass, 5. trotzdem, 6. sodass</p>
+                    <p><strong>Test 1:</strong> 1b, 2a, 3c, 4a, 5c, 6b</p>
+                    <p><strong>Test 2:</strong> 1c, 2a, 3b, 4c, 5b</p>
+                    <p><strong>Umumiy Test:</strong> 1. deshalb, 2. wäre, 3. repariert, 4. die App, 5. sich bewerben</p>
+                    
+                    <h3 class="mt-8">Tabriklaymiz!</h3>
+                    <p>Siz birinchi qismni muvaffaqiyatli yakunladingiz! Bu hali boshlanishi. Keyingi qismda biz siz bilan quyidagi mavzularni o'rganamiz:</p>
+                    <ul class="list-disc pl-5">
+                        <li><strong>Grammatika:</strong> Genitiv, N-Deklination va Partizipialattribute.</li>
+                        <li><strong>So'z boyligi:</strong> Sayohat (Reisen) va Atrof-muhit (Umwelt).</li>
+                        <li><strong>Amaliy ko'nikmalar:</strong> Taqdimot qilish (Präsentation halten).</li>
+                    </ul>
+                    <p class="font-semibold text-right">Tez orada ko'rishguncha!</p>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- NAVIGATION & PROGRESS -->
+        <div class="mt-6">
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between items-center">
+                <button id="prev-btn" class="py-2 px-5 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Oldingi
+                </button>
+                <span id="page-counter" class="text-sm font-medium text-gray-600">Bet 1 / 30</span>
+                <button id="next-btn" class="py-2 px-5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50">
+                    Keyingi
+                </button>
+            </div>
+        </div>
+    </div>
+    
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Sections
+    const loginSection = document.getElementById('login-section');
+    const bookSection = document.getElementById('book-section');
+
+    // Login
+    const loginForm = document.getElementById('login-form');
+    const errorMessage = document.getElementById('error-message');
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = e.target.username.value;
+        const password = e.target.password.value;
+        if (username === 'XusanLehrer' && password === 'Student2025') {
+            loginSection.classList.add('hidden');
+            bookSection.classList.remove('hidden');
+        } else {
+            errorMessage.classList.remove('hidden');
+        }
+    });
+
+    // Book Navigation
+    const pages = document.querySelectorAll('.book-page');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const pageCounter = document.getElementById('page-counter');
+    const progressBar = document.getElementById('progress-bar');
+    let currentPageIndex = 0;
+    const totalPages = pages.length;
+
+    function updateBookView() {
+        pages.forEach((page, index) => {
+            page.classList.toggle('active', index === currentPageIndex);
+        });
+        
+        // This maps the page index to the book's page numbers
+        const pageNumberMapping = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 22, 29, 30];
+        const currentBookPage = pageNumberMapping[currentPageIndex] || (currentPageIndex + 1);
+
+        pageCounter.textContent = `Bet ${currentBookPage} / 30`;
+        prevBtn.disabled = currentPageIndex === 0;
+        nextBtn.disabled = currentPageIndex === totalPages - 1;
+
+        const progress = ((currentPageIndex + 1) / totalPages) * 100;
+        progressBar.style.width = `${progress}%`;
+        
+        if (currentPageIndex === totalPages - 1) {
+            updateFinalReport();
+        }
+    }
+    
+    prevBtn.addEventListener('click', () => {
+        if (currentPageIndex > 0) {
+            currentPageIndex--;
+            updateBookView();
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (currentPageIndex < totalPages - 1) {
+            currentPageIndex++;
+            updateBookView();
+        }
+    });
+
+    updateBookView();
+
+    // Exercises Interactivity
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const targetId = button.dataset.target;
+            const textarea = document.getElementById(targetId);
+            textarea.select();
+            document.execCommand('copy');
+            const originalText = button.innerHTML;
+            button.innerHTML = 'Nusxalandi!';
+            setTimeout(() => { button.innerHTML = originalText; }, 1500);
+        });
+    });
+
+    // Download buttons
+    document.querySelectorAll('.download-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const targetId = button.dataset.target;
+            const filename = button.dataset.filename;
+            const textarea = document.getElementById(targetId);
+            const text = textarea.value;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        });
+    });
+    
+    // Test Checking Logic
+    const correctAnswers = {
+        mashq1: ['deshalb', 'trotzdem', 'deshalb', 'sodass', 'trotzdem', 'sodass'],
+        test1: { q1: 'b', q2: 'a', q3: 'c', q4: 'a', q5: 'c', q6: 'b' },
+        test2: { q1: 'c', q2: 'a', q3: 'b', q4: 'c', q5: 'b' },
+        finalTest: {
+            q1: 'deshalb', q2: 'wäre', q3: 'repariert', q4: 'die App', q5: 'sich bewerben'
+        }
+    };
+    
+    let userScores = {
+        mashq1: { score: 0, total: 6 },
+        test1: { score: 0, total: 6 },
+        test2: { score: 0, total: 5 },
+        finalTest: { score: 0, total: 5 }
+    };
+
+    document.querySelectorAll('.check-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const exerciseId = button.dataset.exerciseId;
+            const container = document.getElementById(exerciseId);
+            let score = 0;
+
+            if (exerciseId === 'mashq1' || exerciseId === 'finalTest') {
+                const inputs = container.querySelectorAll('input[type="text"]');
+                inputs.forEach((input, index) => {
+                    const correctAnswer = correctAnswers[exerciseId][`q${index+1}`] || correctAnswers[exerciseId][index];
+                    const feedback = input.nextElementSibling;
+                    if (input.value.trim().toLowerCase() === correctAnswer.toLowerCase()) {
+                        score++;
+                        input.classList.add('border-green-500');
+                        feedback.textContent = 'To\'g\'ri!';
+                        feedback.className = 'feedback text-sm text-green-600';
+                    } else {
+                        input.classList.add('border-red-500');
+                        feedback.textContent = `Noto'g'ri. To'g'ri javob: ${correctAnswer}`;
+                        feedback.className = 'feedback text-sm text-red-600';
+                    }
+                });
+                userScores[exerciseId].score = score;
+
+            } else { // For radio-button tests
+                Object.keys(correctAnswers[exerciseId]).forEach(qId => {
+                    const correctAnswer = correctAnswers[exerciseId][qId];
+                    const questionDiv = container.querySelector(`div[data-question="${qId}"]`);
+                    const selected = questionDiv.querySelector(`input[name="${questionDiv.querySelector('input').name}"]:checked`);
+                    const feedback = questionDiv.querySelector('.feedback');
+                    
+                    if (selected && selected.value === correctAnswer) {
+                        score++;
+                        selected.parentElement.classList.add('correct-answer');
+                        feedback.textContent = 'To\'g\'ri!';
+                        feedback.className = 'feedback text-sm text-green-600';
+                    } else {
+                         const correctLabel = questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement;
+                         correctLabel.classList.add('correct-answer');
+                         if(selected) {
+                           selected.parentElement.classList.add('incorrect-answer');
+                         }
+                         feedback.textContent = `Noto'g'ri. To'g'ri javob: "${correctLabel.textContent.trim()}"`;
+                         feedback.className = 'feedback text-sm text-red-600';
+                    }
+                });
+                 userScores[exerciseId].score = score;
+            }
+            
+            container.querySelector('.score-result').textContent = `Natija: ${userScores[exerciseId].total} dan ${score} ta to'g'ri.`;
+            button.disabled = true;
+        });
+    });
+
+    // Final Report
+    function updateFinalReport() {
+        let totalScore = 0;
+        let totalQuestions = 0;
+        Object.values(userScores).forEach(result => {
+            totalScore += result.score;
+            totalQuestions += result.total;
+        });
+
+        const percentage = totalQuestions > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0;
+        
+        document.getElementById('report-percentage').textContent = `${percentage}%`;
+        document.getElementById('report-summary').innerHTML = `Siz kitobdagi barcha test va mashqlarning <span class="font-bold text-blue-700">${percentage}%</span> qismini to'g'ri bajardingiz.`;
+
+        const progressCircle = document.getElementById('progress-circle');
+        const progressText = document.getElementById('progress-text');
+        progressCircle.style.strokeDasharray = `${percentage}, 100`;
+        progressText.textContent = `${percentage}%`;
+
+        let feedbackText = '';
+        if (percentage >= 90) {
+            feedbackText = 'Ajoyib natija! Siz materialni to\'liq o\'zlashtirgansiz!';
+        } else if (percentage >= 70) {
+            feedbackText = 'Yaxshi! Siz ko\'p narsani o\'rgandingiz, biroz takrorlash foydadan holi bo\'lmaydi.';
+        } else if (percentage >= 50) {
+            feedbackText = 'Qoniqarli. Qiyin mavzularni qayta ko\'rib chiqishni maslahat beramiz.';
+        } else {
+            feedbackText = 'Harakat qilishda davom eting! Takrorlash bilimning onasidir.';
+        }
+        document.getElementById('report-feedback').textContent = feedbackText;
+    }
+});
+</script>
+</body>
+</html>
